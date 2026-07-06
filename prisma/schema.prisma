@@ -1,0 +1,34 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql" // أو sqlite إذا كنت تعمل محلياً
+  url      = "DATABASE_URL"
+}
+
+// جدول المستخدمين
+model User {
+  id        String   @id @default(uuid())
+  email     String   @unique
+  stores    Store[]  // المستخدم الواحد يمكنه امتلاك عدة متاجر
+}
+
+// جدول المتاجر
+model Store {
+  id        String    @id @default(uuid())
+  name      String
+  userId    String    // لربط المتجر بصاحبه
+  user      User      @relation(fields: [userId], references: [id])
+  products  Product[] // المتجر الواحد يحتوي على عدة منتجات
+}
+
+// جدول المنتجات
+model Product {
+  id          String   @id @default(uuid())
+  name        String
+  price       Float
+  description String
+  storeId     String   // لربط المنتج بالمتجر الخاص به
+  store       Store    @relation(fields: [storeId], references: [id])
+}
