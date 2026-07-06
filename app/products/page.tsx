@@ -20,7 +20,7 @@ export default function ProductsPage() {
       <h1 style={{ textAlign: 'center', color: '#e67e22', marginBottom: '40px' }}>كتالوج المنتجات الصيفية (100 منتج)</h1>
       
       <div style={{ 
-        display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(160px, 1fr))', 
+        display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '10px',
         gap: '20px', maxWidth: '1200px', margin: '0 auto' 
       }}>
         {products.map((name, index) => (
