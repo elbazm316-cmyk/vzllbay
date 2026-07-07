@@ -1,45 +1,59 @@
 "use client";
+import { useState } from 'react';
 
-export default function ProductsPage() {
-  // قائمة بـ 100 منتج مختلف
-  const products = [
-    "شورط سباحة", "مايوه نسائي", "قفطان صيفي", "قبعة خوص", "صندالة بحر", "واقي شمسي", "مرطب بعد الشمس", "بخاخ منعش", "زيت تسمير", "نظارات شمسية",
-    "كرسي شاطئ", "مظلة ملونة", "حقيبة شاطئ", "منشفة سريعة الجفاف", "مبرد مياه", "ألعاب رمل", "عوامة أطفال", "كرة شاطئ", "مسدسات مياه", "نظارات غطس",
-    "مروحة محمولة", "سماعات ضد الماء", "حافظة هاتف", "قنينة ماء", "ساعة ضد الماء", "فستان صيفي", "تيشيرت قطني", "سروال كتان", "خمار صيفي", "نظارات قراءة",
-    "عطر صيفي", "لوشن للجسم", "صابون طبيعي", "شامبو للشعر", "بلسم مرطب", "أمشاط خشبية", "ربطات شعر", "إكسسوارات خرز", "خواتم صيفية", "أساور بحر",
-    "حقيبة ظهر", "محفظة نقود", "مظلة يدوية", "كرسي رحلات", "طاولة قابلة للطي", "مصباح تخييم", "كشاف ضوئي", "بطانية نزهة", "مبرد طعام", "أواني بلاستيك",
-    "أكواب ملونة", "قشات شرب", "مفرش طاولة", "مناديل مبللة", "معقم يدين", "رذاذ طارد للناموس", "كريم حروق", "لاصق جروح", "ميزان حرارة", "حقيبة إسعافات",
-    "دمى بحر", "مضرب كرة", "طائرة ورقية", "أدوات رسم", "دفتر ملاحظات", "أقلام ملونة", "قبعة رياضية", "قفازات سباحة", "زعانف غطس", "منفاخ عوامات",
-    "سجادة يوغا", "حبل قفز", "أثقال خفيفة", "زمام كلب", "كرة تنس", "مضرب تنس", "كرة قدم", "كرة طائرة", "سلة غسيل", "منظم أغراض",
-    "شماعات ملابس", "خطافات حائط", "مرايا صغيرة", "إضاءة LED", "شريط زينة", "شموع معطرة", "بخور صيفي", "مرش عطر", "زجاجة بخاخ", "قمع تعبئة",
-    "قفازات حديقة", "مقص نباتات", "أصيص زرع", "بذور زهور", "مرش نباتات", "جرس باب", "قفل حقيبة", "ملصقات ديكور", "مغناطيس ثلاجة", "ميدالية مفاتيح"
-  ];
+export default function EssenceRoyale() {
+  const [view, setView] = useState('home'); // home, categories, products
 
   return (
-    <div style={{ padding: '40px', backgroundColor: '#fdf6e3', minHeight: '100vh', fontFamily: 'serif' }}>
-      <h1 style={{ textAlign: 'center', color: '#e67e22', marginBottom: '40px' }}>كتالوج المنتجات الصيفية (100 منتج)</h1>
+    <div style={{ backgroundColor: '#2c3e50', minHeight: '100vh', padding: '20px', color: '#fff', fontFamily: 'sans-serif', textAlign: 'center' }}>
       
-      <div style={{ 
-        display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '10px',
-        gap: '20px', maxWidth: '1200px', margin: '0 auto' 
-      }}>
-        {products.map((name, index) => (
-          <div key={index} style={{ 
-            padding: '15px', backgroundColor: '#fff', borderRadius: '15px', 
-            textAlign: 'center', border: '1px solid #ffeaa7', boxShadow: '0 4px 6px rgba(0,0,0,0.1)' 
-          }}>
-            <div style={{ height: '100px', backgroundColor: '#f0f0f0', marginBottom: '10px', borderRadius: '10px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-              صورة
-            </div>
-            <h3 style={{ fontSize: '0.9rem', margin: '5px 0' }}>{name}</h3>
-            <p style={{ color: '#e67e22', fontWeight: 'bold' }}>{Math.floor(Math.random() * 300 + 50)} درهم</p>
-            <a href="https://wa.me/212714356574" style={{ 
-              display: 'block', padding: '8px', backgroundColor: '#e67e22', 
-              color: '#fff', borderRadius: '20px', textDecoration: 'none', fontSize: '0.8rem' 
-            }}>اطلب الآن 💬</a>
+      {/* 1. الصفحة الرئيسية */}
+      {view === 'home' && (
+        <div style={{ marginTop: '20vh' }}>
+          <h1 style={{ fontSize: '3rem', color: '#d4af37' }}>VZLLBAY</h1>
+          <p style={{ marginBottom: '30px' }}>THE ART OF SUMMER IS AT VZLLBAY</p>
+          <button onClick={() => setView('categories')} style={{ padding: '15px 40px', backgroundColor: '#d4af37', border: 'none', borderRadius: '50px', fontWeight: 'bold', cursor: 'pointer' }}>
+            ابحث عن المنتجات 🔍
+          </button>
+        </div>
+      )}
+
+      {/* 2. صفحة التصنيفات */}
+      {view === 'categories' && (
+        <div>
+          <button onClick={() => setView('home')} style={{ marginBottom: '20px', color: '#d4af37', background: 'none', border: 'none', cursor: 'pointer' }}>الرجوع للرئيسية</button>
+          <h1 style={{ color: '#d4af37', marginBottom: '40px' }}>اختاري تصنيف العطور</h1>
+          <div style={{ display: 'grid', gap: '20px', maxWidth: '400px', margin: '0 auto' }}>
+            {["عطور شبابية", "عطور نسائية", "عطور العشاق والجدب", "عطور المناسبات"].map((cat) => (
+              <button key={cat} onClick={() => setView('products')} style={{ padding: '20px', backgroundColor: '#fff', color: '#2c3e50', borderRadius: '50px', border: 'none', fontWeight: 'bold', cursor: 'pointer' }}>
+                {cat}
+              </button>
+            ))}
           </div>
-        ))}
-      </div>
+        </div>
+      )}
+
+      {/* 3. صفحة المنتجات */}
+      {view === 'products' && (
+        <div>
+          <button onClick={() => setView('categories')} style={{ marginBottom: '20px', color: '#d4af37', background: 'none', border: 'none', cursor: 'pointer' }}>رجوع للتصنيفات</button>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))', gap: '20px', maxWidth: '1000px', margin: '0 auto' }}>
+            {[1, 2, 3, 4].map((i) => (
+              <div key={i} style={{ backgroundColor: '#fff', color: '#2c3e50', padding: '20px', borderRadius: '20px', boxShadow: '0 10px 20px rgba(0,0,0,0.2)' }}>
+                <div style={{ height: '100px', backgroundColor: '#f0f0f0', marginBottom: '10px', borderRadius: '10px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>صورة العطر</div>
+                <h3>عطر رويال {i}</h3>
+                <p style={{ fontWeight: 'bold', color: '#d4af37' }}>250 درهم</p>
+                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '5px', marginTop: '10px' }}>
+                  <a href="https://wa.me/212605147381" style={{ background: '#25D366', color: '#fff', padding: '8px', borderRadius: '10px', textDecoration: 'none', fontSize: '0.7rem' }}>واتساب 1</a>
+                  <a href="https://wa.me/212714356574" style={{ background: '#25D366', color: '#fff', padding: '8px', borderRadius: '10px', textDecoration: 'none', fontSize: '0.7rem' }}>واتساب 2</a>
+                  <a href="https://wa.me/212728870731" style={{ background: '#25D366', color: '#fff', padding: '8px', borderRadius: '10px', textDecoration: 'none', fontSize: '0.7rem' }}>واتساب 3</a>
+                  <a href="https://wa.me/212721087709" style={{ background: '#25D366', color: '#fff', padding: '8px', borderRadius: '10px', textDecoration: 'none', fontSize: '0.7rem' }}>واتساب 4</a>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
     </div>
   );
 }
