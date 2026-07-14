@@ -1,57 +1,73 @@
 "use client";
 import { useState } from 'react';
 
-export default function EssenceRoyale() {
-  const [view, setView] = useState('home'); // home, categories, products
+export default function VzllbayStore() {
+  const [view, setView] = useState('home');
+
+  // ستايل جديد تماماً (أنيق وعصري)
+  const styles = {
+    container: {
+      backgroundColor: '#0a0a0a',
+      minHeight: '100vh',
+      color: '#ffffff',
+      fontFamily: 'system-ui, sans-serif',
+      padding: '20px',
+      display: 'flex',
+      flexDirection: 'column',
+      alignItems: 'center',
+    },
+    title: {
+      fontSize: '3rem',
+      fontWeight: '800',
+      color: '#f5f5f5',
+      marginTop: '20vh',
+      marginBottom: '10px'
+    },
+    button: {
+      backgroundColor: '#ffffff',
+      color: '#000000',
+      padding: '16px 40px',
+      borderRadius: '30px',
+      border: 'none',
+      fontSize: '1rem',
+      fontWeight: '600',
+      cursor: 'pointer',
+      marginTop: '20px'
+    },
+    card: {
+      backgroundColor: '#1a1a1a',
+      padding: '30px',
+      borderRadius: '20px',
+      width: '90%',
+      maxWidth: '400px',
+      textAlign: 'center',
+      border: '1px solid #333'
+    }
+  };
 
   return (
-    <div style={{ backgroundColor: '#2c3e50', minHeight: '100vh', padding: '20px', color: '#fff', fontFamily: 'sans-serif', textAlign: 'center' }}>
-      
-      {/* 1. الصفحة الرئيسية */}
+    <div style={styles.container}>
       {view === 'home' && (
-        <div style={{ marginTop: '20vh' }}>
-          <h1 style={{ fontSize: '3rem', color: '#d4af37' }}>VZLLBAY</h1>
-          <p style={{ marginBottom: '30px' }}>THE ART OF SUMMER IS AT VZLLBAY</p>
-          <button onClick={() => setView('categories')} style={{ padding: '15px 40px', backgroundColor: '#d4af37', border: 'none', borderRadius: '50px', fontWeight: 'bold', cursor: 'pointer' }}>
-            ابحث عن المنتجات 🔍
+        <>
+          <h1 style={styles.title}>VZLLBAY</h1>
+          <p style={{ color: '#888' }}>عناية طبيعية، جمال دائم.</p>
+          <button style={styles.button} onClick={() => setView('shop')}>اكتشف المجموعة</button>
+        </>
+      )}
+
+      {view === 'shop' && (
+        <div style={{ marginTop: '50px' }}>
+          <div style={styles.card}>
+            <h2 style={{ fontSize: '1.5rem' }}>مجموعة الشامبو والزيت</h2>
+            <p style={{ color: '#d4af37', fontSize: '1.2rem', margin: '20px 0' }}>180 درهم</p>
+            <a href="https://wa.me/212605147381" 
+               style={{ textDecoration: 'none', backgroundColor: '#25D366', color: '#fff', padding: '12px 25px', borderRadius: '25px', display: 'inline-block', fontWeight: 'bold' }}>
+              طلب عبر الواتساب
+            </a>
+          </div>
+          <button style={{ background: 'none', border: 'none', color: '#666', marginTop: '30px', cursor: 'pointer' }} onClick={() => setView('home')}>
+            ← رجوع
           </button>
-        </div>
-      )}
-
-      {/* 2. صفحة التصنيفات */}
-      {view === 'categories' && (
-        <div>
-          <button onClick={() => setView('home')} style={{ marginBottom: '20px', color: '#d4af37', background: 'none', border: 'none', cursor: 'pointer' }}>الرجوع للرئيسية</button>
-          <h1 style={{ color: '#d4af37', marginBottom: '40px' }}>اختاري تصنيف العطور</h1>
-          <div style={{ display: 'grid', gap: '20px', maxWidth: '400px', margin: '0 auto' }}>
-            {["عطور شبابية", "عطور نسائية", "عطور العشاق والجدب", "عطور المناسبات"].map((cat) => (
-              <button key={cat} onClick={() => setView('products')} style={{ padding: '20px', backgroundColor: '#fff', color: '#2c3e50', borderRadius: '50px', border: 'none', fontWeight: 'bold', cursor: 'pointer' }}>
-                {cat}
-              </button>
-            ))}
-          </div>
-        </div>
-      )}
-
-      {/* 3. صفحة المنتجات */}
-      {view === 'products' && (
-        <div>
-          <button onClick={() => setView('categories')} style={{ marginBottom: '20px', color: '#d4af37', background: 'none', border: 'none', cursor: 'pointer' }}>رجوع للتصنيفات</button>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))', gap: '20px', maxWidth: '1000px', margin: '0 auto' }}>
-            {[1, 2, 3, 4].map((i) => (
-              <div key={i} style={{ backgroundColor: '#fff', color: '#2c3e50', padding: '20px', borderRadius: '20px', boxShadow: '0 10px 20px rgba(0,0,0,0.2)' }}>
-                <div style={{ height: '100px', backgroundColor: '#f0f0f0', marginBottom: '10px', borderRadius: '10px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>صورة العطر</div>
-                <h3>عطر رويال {i}</h3>
-                <p style={{ fontWeight: 'bold', color: '#d4af37' }}>250 درهم</p>
-                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '5px', marginTop: '10px' }}>
-                  <a href="https://wa.me/212605147381" style={{ background: '#25D366', color: '#fff', padding: '8px', borderRadius: '10px', textDecoration: 'none', fontSize: '0.7rem' }}>واتساب 1</a>
-                  <a href="https://wa.me/212714356574" style={{ background: '#25D366', color: '#fff', padding: '8px', borderRadius: '10px', textDecoration: 'none', fontSize: '0.7rem' }}>واتساب 2</a>
-                  <a href="https://wa.me/212728870731" style={{ background: '#25D366', color: '#fff', padding: '8px', borderRadius: '10px', textDecoration: 'none', fontSize: '0.7rem' }}>واتساب 3</a>
-                  <a href="https://wa.me/212721087709" style={{ background: '#25D366', color: '#fff', padding: '8px', borderRadius: '10px', textDecoration: 'none', fontSize: '0.7rem' }}>واتساب 4</a>
-                </div>
-              </div>
-            ))}
-          </div>
         </div>
       )}
     </div>
